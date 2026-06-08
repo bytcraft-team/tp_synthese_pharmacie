@@ -19,4 +19,7 @@ interface PharmacieDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertPharmacie(pharmacie: Pharmacie)
 
+    @Query("DELETE FROM pharmacies WHERE id = :id")
+    suspend fun deletePharmacieById(id: String)
+
 }

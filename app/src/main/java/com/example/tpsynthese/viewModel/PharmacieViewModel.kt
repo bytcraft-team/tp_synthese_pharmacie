@@ -37,4 +37,17 @@ class PharmacieViewModel(application: Application) : AndroidViewModel(applicatio
             }
         }
     }
+
+    private val _deleteResult = MutableLiveData<Boolean>()
+    val deleteResult: LiveData<Boolean> = _deleteResult
+
+    fun supprimerPharmacie(id: String) {
+        viewModelScope.launch {
+            val success = repository.deletePharmacie(id)
+            _deleteResult.postValue(success)
+            if (success) {
+                afficherPharmacies() // Actualiser la liste après la suppression
+            }
+        }
+    }
 }

@@ -32,7 +32,25 @@ class PharmacieActivity : AppCompatActivity() {
         recycler.layoutManager = LinearLayoutManager(this)
 
         viewModel.pharmacies.observe(this){pharmacies ->
-            recycler.adapter = PharmacieAdapter(pharmacies)
+            recycler.adapter = PharmacieAdapter(pharmacies) { pharmacie ->
+                // Afficher un dialogue de confirmation
+                androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle("Supprimer")
+                    .setMessage("Voulez-vous vraiment supprimer cette pharmacie ?")
+                    .setPositiveButton("Oui") { _, _ ->
+                        viewModel.supprimerPharmacie(pharmacie.id)
+                    }
+                    .setNegativeButton("Non", null)
+                    .show()
+            }
+        }
+
+        viewModel.deleteResult.observe(this) { success ->
+            if (success) {
+                android.widget.Toast.makeText(this, "Pharmacie supprimée", android.widget.Toast.LENGTH_SHORT).show()
+            } else {
+                android.widget.Toast.makeText(this, "Erreur lors de la suppression (Mode en ligne requis)", android.widget.Toast.LENGTH_LONG).show()
+            }
         }
 
         btnAdd.setOnClickListener {
